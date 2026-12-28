@@ -2302,6 +2302,7 @@ body.brew .tws-article-filter .filter-select-name {
 }
 body.brew .tws-article-filter .filter-select-name span { font: inherit !important; }
 body.brew .tws-article-filter .filter-select-name span + span { color: var(--p-muted); margin-left: -4px; }
+body.brew .tws-article-filter--sidemenu .filter-select-name span + span { margin-left: 0; font-weight: 400 !important; }
 body.brew .above-list .filter-select-name::after {
   content: ""; width: 7px; height: 7px; margin: -3px 0 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg); transition: transform .15s;
@@ -2431,7 +2432,7 @@ body.brew .tws-article-filter--sidemenu-body { padding: 4px 18px 96px !important
 body.brew .tws-article-filter--sidemenu .tws-article-filter--dropdown { margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--p-line) !important; width: 100% !important; }
 body.brew .tws-article-filter--sidemenu .tws-article-filter--dropdown-wrapper { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
 body.brew .tws-article-filter--sidemenu .filter-select-name {
-  display: flex !important; justify-content: space-between; width: 100% !important; height: 56px; padding: 0 2px !important;
+  display: flex !important; justify-content: flex-start; gap: 6px; position: relative; width: 100% !important; height: 56px; padding: 0 28px 0 2px !important;
   border: 0 !important; border-radius: 0 !important; font: 600 15px/1 inherit !important; background: transparent !important;
 }
 body.brew .tws-article-filter--sidemenu .filter-select-container-open { padding: 0 0 12px !important; border: 0 !important; box-shadow: none !important; position: static !important; }
