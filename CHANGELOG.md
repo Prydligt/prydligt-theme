@@ -1,5 +1,8 @@
 # Ändringslogg
 
+## 2026-12-28
+- Ny sektion 47: produktfilter på kategorisidor (piller, utfällbar ruta, färgprickar, prisreglage, aktiva filter som chips, mobilpanel).
+
 ## 2026-11-14
 - Hotfix (JS): kassan och sidan låses inte längre av den dolda nyhetsbrevspopupen i webbläsare utan `:has()`
   (iOS < 15.4, Firefox < 121). Kompletterar CSS-fixen 19d från 13 nov.

@@ -2276,3 +2276,164 @@ body.checkout .p-fill { container-type: inline-size; }
   body.checkout .p-fill__t { flex-basis: calc(100% - 62px); }
   body.checkout .p-fill__b { margin-left: 62px; }
 }
+
+/* =====================================================================
+   47. PRODUKTFILTER PÅ KATEGORISIDOR (Abicarts filter, Brew)
+   Dator: rad med "piller" som fäller ut en ruta. Mobil: knappen "Filter"
+   öppnar en sidopanel. Färgfilter visar färgprickar.
+   ===================================================================== */
+body.brew .tws-article-filter { --pf-r: 999px; margin: 4px 0 8px; }
+
+/* Raden ovanför produktlistan */
+body.brew .tws-article-filter--filter-control-container.above-list {
+  display: flex !important; flex-wrap: wrap; gap: 8px; margin: 0 0 14px !important; padding: 0 !important;
+}
+body.brew .above-list .tws-article-filter--dropdown { position: relative; flex: 0 0 auto !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+body.brew .above-list .tws-article-filter--dropdown-wrapper { position: relative; border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; }
+
+/* Själva pillret */
+body.brew .tws-article-filter .filter-select-name {
+  display: inline-flex !important; align-items: center; gap: 8px; width: auto !important;
+  height: 40px; padding: 0 14px 0 16px !important; margin: 0 !important;
+  background: #fff !important; color: var(--p-ink) !important;
+  border: 1px solid var(--p-field) !important; border-radius: var(--pf-r) !important;
+  font: 500 14px/1 inherit !important; letter-spacing: 0; text-transform: none !important;
+  box-shadow: none !important; cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s;
+}
+body.brew .tws-article-filter .filter-select-name span { font: inherit !important; }
+body.brew .tws-article-filter .filter-select-name span + span { color: var(--p-muted); }
+body.brew .above-list .filter-select-name::after {
+  content: ""; width: 7px; height: 7px; margin: -3px 0 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg); transition: transform .15s;
+}
+body.brew .above-list .filter-select-name > i, body.brew .above-list .filter-select-name > svg,
+body.brew .above-list .filter-select-name .fa { display: none !important; }
+body.brew .above-list .filter-select-name:hover { border-color: var(--p-ink) !important; }
+body.brew .above-list .tws-article-filter--dropdown-wrapper.open > .filter-select-name { background: var(--p-ink) !important; color: #fff !important; border-color: var(--p-ink) !important; }
+body.brew .above-list .tws-article-filter--dropdown-wrapper.open > .filter-select-name span + span { color: rgba(255,255,255,.7); }
+body.brew .above-list .tws-article-filter--dropdown-wrapper.open > .filter-select-name::after { transform: rotate(-135deg); margin-top: 3px; }
+/* Pillret blir svart med en punkt när något är valt i det */
+body.brew .above-list .tws-article-filter--dropdown:has([data-filter-option-active="true"]) .filter-select-name { border-color: var(--p-ink) !important; font-weight: 700 !important; }
+body.brew .above-list .tws-article-filter--dropdown:has([data-filter-option-active="true"]) .filter-select-name::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Utfällda rutan */
+body.brew .above-list .filter-select-container-open {
+  position: absolute !important; top: calc(100% + 6px) !important; left: 0 !important; z-index: 60;
+  min-width: 240px; width: max-content; max-width: 320px; padding: 8px !important; margin: 0 !important;
+  background: #fff !important; border: 1px solid var(--p-line) !important; border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(17,17,17,.12) !important;
+}
+body.brew .tws-article-filter .filter-select-container-closed { display: none !important; }
+body.brew .tws-article-filter .filter-select-options-container { max-height: 300px; overflow-y: auto; padding: 0 !important; border: 0 !important; scrollbar-width: thin; }
+
+/* Alternativ */
+body.brew .tws-article-filter .button-wrapper { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+body.brew .tws-article-filter .filter-select-option-container {
+  display: flex !important; align-items: center; gap: 10px; width: 100% !important; min-height: 40px;
+  padding: 8px 10px !important; margin: 0 !important; background: transparent !important; color: var(--p-ink) !important;
+  border: 0 !important; border-radius: 8px !important; box-shadow: none !important; text-align: left; cursor: pointer;
+  font: 400 14px/1.25 inherit !important;
+}
+body.brew .tws-article-filter .filter-select-option-container:hover { background: var(--p-sand) !important; }
+body.brew .tws-article-filter .filter-select-option-container.active { font-weight: 700 !important; }
+body.brew .tws-article-filter .tws-article-filter--select-name { font: inherit !important; color: inherit !important; }
+
+/* Kryssruta */
+body.brew .tws-article-filter .filter-select-option-checkbox {
+  position: relative; flex: 0 0 18px; width: 18px !important; height: 18px !important; margin: 0 !important;
+  border: 1.5px solid var(--p-ink) !important; border-radius: 4px !important; background: #fff !important; box-shadow: none !important;
+}
+body.brew .tws-article-filter .filter-select-option-checkbox::before { display: none !important; }
+body.brew .tws-article-filter .filter-select-option-checkbox.active { background: var(--p-ink) !important; }
+body.brew .tws-article-filter .filter-select-option-checkbox.active::after {
+  content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* Sökfält i långa listor */
+body.brew .tws-article-filter--select-search { margin: 0 0 6px !important; padding: 0 !important; }
+body.brew .tws-article-filter--select-search-wrapper { position: relative; border: 0 !important; padding: 0 !important; }
+body.brew .tws-article-filter--select-search-input {
+  width: 100% !important; height: 38px; padding: 0 12px 0 34px !important; border: 1px solid var(--p-field) !important;
+  border-radius: 8px !important; background: #fff !important; font-size: 16px !important; box-shadow: none !important;
+}
+body.brew .tws-article-filter--select-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--p-muted); font-size: 13px; pointer-events: none; }
+
+/* Färgprickar (gäller alla språk – klassen bygger på värdets namn) */
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-guld,.tws-article-filter-select-value-gold,.tws-article-filter-select-value-gull,.tws-article-filter-select-value-kulta,.tws-article-filter-select-value-goud) .filter-select-option-checkbox { --sw: linear-gradient(135deg,#f6dd8f,#c9982c); }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-silver,.tws-article-filter-select-value-solv,.tws-article-filter-select-value-slv,.tws-article-filter-select-value-silber,.tws-article-filter-select-value-hopea,.tws-article-filter-select-value-zilver) .filter-select-option-checkbox { --sw: linear-gradient(135deg,#f4f4f4,#a7a9ac); }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-roseguld,.tws-article-filter-select-value-rose-gold,.tws-article-filter-select-value-rosegull,.tws-article-filter-select-value-rosegold,.tws-article-filter-select-value-rosaguld,.tws-article-filter-select-value-ruusukulta,.tws-article-filter-select-value-rosegoud) .filter-select-option-checkbox { --sw: linear-gradient(135deg,#f6d0bf,#c4856d); }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-svart,.tws-article-filter-select-value-black,.tws-article-filter-select-value-schwarz,.tws-article-filter-select-value-sort,.tws-article-filter-select-value-musta,.tws-article-filter-select-value-zwart) .filter-select-option-checkbox { --sw: #111; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-gra,.tws-article-filter-select-value-gr,.tws-article-filter-select-value-grey,.tws-article-filter-select-value-grau,.tws-article-filter-select-value-harmaa,.tws-article-filter-select-value-grijs) .filter-select-option-checkbox { --sw: #9aa0a6; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-bla,.tws-article-filter-select-value-bl,.tws-article-filter-select-value-blue,.tws-article-filter-select-value-blau,.tws-article-filter-select-value-sininen,.tws-article-filter-select-value-blauw) .filter-select-option-checkbox { --sw: #2d5bb0; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-gron,.tws-article-filter-select-value-grn,.tws-article-filter-select-value-green,.tws-article-filter-select-value-gronn,.tws-article-filter-select-value-grnn,.tws-article-filter-select-value-grun,.tws-article-filter-select-value-vihrea,.tws-article-filter-select-value-vihre,.tws-article-filter-select-value-groen) .filter-select-option-checkbox { --sw: #2e7a4e; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-vit,.tws-article-filter-select-value-white,.tws-article-filter-select-value-hvit,.tws-article-filter-select-value-weiss,.tws-article-filter-select-value-wei,.tws-article-filter-select-value-hvid,.tws-article-filter-select-value-valkoinen,.tws-article-filter-select-value-wit) .filter-select-option-checkbox { --sw: #fff; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-brun,.tws-article-filter-select-value-brown,.tws-article-filter-select-value-braun,.tws-article-filter-select-value-ruskea,.tws-article-filter-select-value-bruin) .filter-select-option-checkbox { --sw: #7b4a2b; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-rod,.tws-article-filter-select-value-rd,.tws-article-filter-select-value-red,.tws-article-filter-select-value-rot,.tws-article-filter-select-value-punainen,.tws-article-filter-select-value-rood) .filter-select-option-checkbox { --sw: #c62828; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-rosa,.tws-article-filter-select-value-pink,.tws-article-filter-select-value-lyserod,.tws-article-filter-select-value-lyserd,.tws-article-filter-select-value-vaaleanpunainen,.tws-article-filter-select-value-roze) .filter-select-option-checkbox { --sw: #f2a7c0; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-beige) .filter-select-option-checkbox { --sw: #e7d7bb; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-lila,.tws-article-filter-select-value-purple,.tws-article-filter-select-value-lilla,.tws-article-filter-select-value-violetti,.tws-article-filter-select-value-paars) .filter-select-option-checkbox { --sw: #7b57c0; }
+/* Prickar ritas bara för färgvärden */
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-guld,.tws-article-filter-select-value-gold,.tws-article-filter-select-value-gull,.tws-article-filter-select-value-kulta,.tws-article-filter-select-value-goud,.tws-article-filter-select-value-silver,.tws-article-filter-select-value-solv,.tws-article-filter-select-value-slv,.tws-article-filter-select-value-silber,.tws-article-filter-select-value-hopea,.tws-article-filter-select-value-zilver,.tws-article-filter-select-value-roseguld,.tws-article-filter-select-value-rose-gold,.tws-article-filter-select-value-rosegull,.tws-article-filter-select-value-rosegold,.tws-article-filter-select-value-rosaguld,.tws-article-filter-select-value-ruusukulta,.tws-article-filter-select-value-rosegoud,.tws-article-filter-select-value-svart,.tws-article-filter-select-value-black,.tws-article-filter-select-value-schwarz,.tws-article-filter-select-value-sort,.tws-article-filter-select-value-musta,.tws-article-filter-select-value-zwart,.tws-article-filter-select-value-gra,.tws-article-filter-select-value-gr,.tws-article-filter-select-value-grey,.tws-article-filter-select-value-grau,.tws-article-filter-select-value-harmaa,.tws-article-filter-select-value-grijs,.tws-article-filter-select-value-bla,.tws-article-filter-select-value-bl,.tws-article-filter-select-value-blue,.tws-article-filter-select-value-blau,.tws-article-filter-select-value-sininen,.tws-article-filter-select-value-blauw,.tws-article-filter-select-value-gron,.tws-article-filter-select-value-grn,.tws-article-filter-select-value-green,.tws-article-filter-select-value-gronn,.tws-article-filter-select-value-grnn,.tws-article-filter-select-value-grun,.tws-article-filter-select-value-vihrea,.tws-article-filter-select-value-vihre,.tws-article-filter-select-value-groen,.tws-article-filter-select-value-vit,.tws-article-filter-select-value-white,.tws-article-filter-select-value-hvit,.tws-article-filter-select-value-weiss,.tws-article-filter-select-value-wei,.tws-article-filter-select-value-hvid,.tws-article-filter-select-value-valkoinen,.tws-article-filter-select-value-wit,.tws-article-filter-select-value-brun,.tws-article-filter-select-value-brown,.tws-article-filter-select-value-braun,.tws-article-filter-select-value-ruskea,.tws-article-filter-select-value-bruin,.tws-article-filter-select-value-rod,.tws-article-filter-select-value-rd,.tws-article-filter-select-value-red,.tws-article-filter-select-value-rot,.tws-article-filter-select-value-punainen,.tws-article-filter-select-value-rood,.tws-article-filter-select-value-rosa,.tws-article-filter-select-value-pink,.tws-article-filter-select-value-lyserod,.tws-article-filter-select-value-lyserd,.tws-article-filter-select-value-vaaleanpunainen,.tws-article-filter-select-value-roze,.tws-article-filter-select-value-beige,.tws-article-filter-select-value-lila,.tws-article-filter-select-value-purple,.tws-article-filter-select-value-lilla,.tws-article-filter-select-value-violetti,.tws-article-filter-select-value-paars) .filter-select-option-checkbox {
+  flex-basis: 22px; width: 22px !important; height: 22px !important; border-radius: 50% !important; background: var(--sw) !important;
+  border: 1px solid rgba(0,0,0,.18) !important; box-shadow: inset 0 0 0 2px #fff !important;
+}
+
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-guld,.tws-article-filter-select-value-gold,.tws-article-filter-select-value-gull,.tws-article-filter-select-value-kulta,.tws-article-filter-select-value-goud,.tws-article-filter-select-value-silver,.tws-article-filter-select-value-solv,.tws-article-filter-select-value-slv,.tws-article-filter-select-value-silber,.tws-article-filter-select-value-hopea,.tws-article-filter-select-value-zilver,.tws-article-filter-select-value-roseguld,.tws-article-filter-select-value-rose-gold,.tws-article-filter-select-value-rosegull,.tws-article-filter-select-value-rosegold,.tws-article-filter-select-value-rosaguld,.tws-article-filter-select-value-ruusukulta,.tws-article-filter-select-value-rosegoud,.tws-article-filter-select-value-svart,.tws-article-filter-select-value-black,.tws-article-filter-select-value-schwarz,.tws-article-filter-select-value-sort,.tws-article-filter-select-value-musta,.tws-article-filter-select-value-zwart,.tws-article-filter-select-value-gra,.tws-article-filter-select-value-gr,.tws-article-filter-select-value-grey,.tws-article-filter-select-value-grau,.tws-article-filter-select-value-harmaa,.tws-article-filter-select-value-grijs,.tws-article-filter-select-value-bla,.tws-article-filter-select-value-bl,.tws-article-filter-select-value-blue,.tws-article-filter-select-value-blau,.tws-article-filter-select-value-sininen,.tws-article-filter-select-value-blauw,.tws-article-filter-select-value-gron,.tws-article-filter-select-value-grn,.tws-article-filter-select-value-green,.tws-article-filter-select-value-gronn,.tws-article-filter-select-value-grnn,.tws-article-filter-select-value-grun,.tws-article-filter-select-value-vihrea,.tws-article-filter-select-value-vihre,.tws-article-filter-select-value-groen,.tws-article-filter-select-value-vit,.tws-article-filter-select-value-white,.tws-article-filter-select-value-hvit,.tws-article-filter-select-value-weiss,.tws-article-filter-select-value-wei,.tws-article-filter-select-value-hvid,.tws-article-filter-select-value-valkoinen,.tws-article-filter-select-value-wit,.tws-article-filter-select-value-brun,.tws-article-filter-select-value-brown,.tws-article-filter-select-value-braun,.tws-article-filter-select-value-ruskea,.tws-article-filter-select-value-bruin,.tws-article-filter-select-value-rod,.tws-article-filter-select-value-rd,.tws-article-filter-select-value-red,.tws-article-filter-select-value-rot,.tws-article-filter-select-value-punainen,.tws-article-filter-select-value-rood,.tws-article-filter-select-value-rosa,.tws-article-filter-select-value-pink,.tws-article-filter-select-value-lyserod,.tws-article-filter-select-value-lyserd,.tws-article-filter-select-value-vaaleanpunainen,.tws-article-filter-select-value-roze,.tws-article-filter-select-value-beige,.tws-article-filter-select-value-lila,.tws-article-filter-select-value-purple,.tws-article-filter-select-value-lilla,.tws-article-filter-select-value-violetti,.tws-article-filter-select-value-paars) .filter-select-option-checkbox.active { background: var(--sw) !important; outline: 2px solid var(--p-ink); outline-offset: 2px; }
+body.brew .tws-article-filter :is(.tws-article-filter-select-value-guld,.tws-article-filter-select-value-gold,.tws-article-filter-select-value-gull,.tws-article-filter-select-value-kulta,.tws-article-filter-select-value-goud,.tws-article-filter-select-value-silver,.tws-article-filter-select-value-solv,.tws-article-filter-select-value-slv,.tws-article-filter-select-value-silber,.tws-article-filter-select-value-hopea,.tws-article-filter-select-value-zilver,.tws-article-filter-select-value-roseguld,.tws-article-filter-select-value-rose-gold,.tws-article-filter-select-value-rosegull,.tws-article-filter-select-value-rosegold,.tws-article-filter-select-value-rosaguld,.tws-article-filter-select-value-ruusukulta,.tws-article-filter-select-value-rosegoud,.tws-article-filter-select-value-svart,.tws-article-filter-select-value-black,.tws-article-filter-select-value-schwarz,.tws-article-filter-select-value-sort,.tws-article-filter-select-value-musta,.tws-article-filter-select-value-zwart,.tws-article-filter-select-value-gra,.tws-article-filter-select-value-gr,.tws-article-filter-select-value-grey,.tws-article-filter-select-value-grau,.tws-article-filter-select-value-harmaa,.tws-article-filter-select-value-grijs,.tws-article-filter-select-value-bla,.tws-article-filter-select-value-bl,.tws-article-filter-select-value-blue,.tws-article-filter-select-value-blau,.tws-article-filter-select-value-sininen,.tws-article-filter-select-value-blauw,.tws-article-filter-select-value-gron,.tws-article-filter-select-value-grn,.tws-article-filter-select-value-green,.tws-article-filter-select-value-gronn,.tws-article-filter-select-value-grnn,.tws-article-filter-select-value-grun,.tws-article-filter-select-value-vihrea,.tws-article-filter-select-value-vihre,.tws-article-filter-select-value-groen,.tws-article-filter-select-value-vit,.tws-article-filter-select-value-white,.tws-article-filter-select-value-hvit,.tws-article-filter-select-value-weiss,.tws-article-filter-select-value-wei,.tws-article-filter-select-value-hvid,.tws-article-filter-select-value-valkoinen,.tws-article-filter-select-value-wit,.tws-article-filter-select-value-brun,.tws-article-filter-select-value-brown,.tws-article-filter-select-value-braun,.tws-article-filter-select-value-ruskea,.tws-article-filter-select-value-bruin,.tws-article-filter-select-value-rod,.tws-article-filter-select-value-rd,.tws-article-filter-select-value-red,.tws-article-filter-select-value-rot,.tws-article-filter-select-value-punainen,.tws-article-filter-select-value-rood,.tws-article-filter-select-value-rosa,.tws-article-filter-select-value-pink,.tws-article-filter-select-value-lyserod,.tws-article-filter-select-value-lyserd,.tws-article-filter-select-value-vaaleanpunainen,.tws-article-filter-select-value-roze,.tws-article-filter-select-value-beige,.tws-article-filter-select-value-lila,.tws-article-filter-select-value-purple,.tws-article-filter-select-value-lilla,.tws-article-filter-select-value-violetti,.tws-article-filter-select-value-paars) .filter-select-option-checkbox.active::after { left: 7px; top: 3px; border-color: #fff; filter: drop-shadow(0 0 1px rgba(0,0,0,.6)); }
+
+/* Prisfilter */
+body.brew .tws-article-filter .filter-price-container { padding: 6px 6px 2px !important; min-width: 240px; }
+body.brew .tws-article-filter .slider-container { margin: 10px 8px 16px !important; }
+body.brew .tws-article-filter .slider-container .background-track { background: var(--p-line) !important; height: 4px !important; border-radius: 2px; }
+body.brew .tws-article-filter .slider-container .interval-track { background: var(--p-ink) !important; height: 4px !important; }
+body.brew .tws-article-filter .slider-container .slider-marker { width: 20px !important; height: 20px !important; background: #fff !important; border: 2px solid var(--p-ink) !important; border-radius: 50% !important; box-shadow: 0 1px 4px rgba(0,0,0,.15) !important; }
+body.brew .tws-article-filter--price-input-container { display: flex !important; align-items: center; gap: 8px; }
+body.brew .tws-article-filter--price-input-container > div { flex: 1 1 0; }
+body.brew .tws-article-filter--price-input-container input { width: 100% !important; height: 40px; padding: 0 10px !important; border: 1px solid var(--p-field) !important; border-radius: 8px !important; font-size: 16px !important; text-align: center; box-shadow: none !important; -moz-appearance: textfield; }
+body.brew .tws-article-filter--price-input-container input::-webkit-inner-spin-button,
+body.brew .tws-article-filter--price-input-container input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+body.brew .tws-article-filter--price-filter-seperator { color: var(--p-muted); }
+
+/* Aktiva filter som "chips" + antal artiklar */
+body.brew .tws-article-filter--active-filters-wrapper { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px !important; }
+body.brew .tws-article-filter--active-filters-wrapper > div { display: contents; }
+body.brew .tws-article-filter--active-filters-text { font-size: 13px; color: var(--p-muted); margin-right: 4px; }
+body.brew .tws-article-filter--active-filter.btn {
+  display: inline-flex !important; align-items: center; gap: 6px; height: 32px; padding: 0 12px !important; margin: 0 !important;
+  background: var(--p-ink) !important; color: #fff !important; border: 0 !important; border-radius: var(--pf-r) !important;
+  font: 500 13px/1 inherit !important; text-transform: none !important; box-shadow: none !important;
+}
+body.brew .tws-article-filter--active-filter .tws-article-filter--cross { order: 2; font-size: 11px; opacity: .8; margin: 0 !important; }
+body.brew .tws-article-filter--active-filter:hover { background: #333 !important; }
+body.brew .tws-article-filter--nr-of-articles { font-size: 13px; color: var(--p-muted); margin: 0 0 10px !important; }
+
+/* ---------- Mobil: knappen och sidopanelen ---------- */
+body.brew .tws-article-filter .open-filter-button {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px !important;
+  background: var(--p-ink) !important; color: #fff !important; border: 0 !important; border-radius: var(--pf-r) !important;
+  font: 600 14px/1 inherit !important; text-transform: none !important; box-shadow: none !important;
+}
+body.brew .tws-article-filter .open-filter-button .fa { font-size: 14px; }
+@media (max-width: 767px) {
+  body.brew .tws-article-filter .open-filter-button { width: 100%; margin: 0 0 12px !important; }
+}
+body.brew .tws-article-filter--sidemenu-overlay.open { background: rgba(17,17,17,.45) !important; }
+body.brew .tws-article-filter--sidemenu { background: #fff !important; box-shadow: -8px 0 32px rgba(0,0,0,.15) !important; }
+body.brew .tws-artcile-filter--sidemenu-header, body.brew .tws-article-filter--sidemenu-header {
+  display: flex !important; align-items: center; justify-content: space-between; padding: 16px 18px !important; border-bottom: 1px solid var(--p-line) !important;
+}
+body.brew .tws-article-filter--sidemenu-header-title span { font: 700 18px/1.2 inherit !important; }
+body.brew .tws-article-filter--sidemenu-body { padding: 4px 18px 96px !important; }
+body.brew .tws-article-filter--sidemenu .tws-article-filter--dropdown { margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--p-line) !important; width: 100% !important; }
+body.brew .tws-article-filter--sidemenu .tws-article-filter--dropdown-wrapper { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+body.brew .tws-article-filter--sidemenu .filter-select-name {
+  display: flex !important; justify-content: space-between; width: 100% !important; height: 56px; padding: 0 2px !important;
+  border: 0 !important; border-radius: 0 !important; font: 600 15px/1 inherit !important; background: transparent !important;
+}
+body.brew .tws-article-filter--sidemenu .filter-select-container-open { padding: 0 0 12px !important; border: 0 !important; box-shadow: none !important; position: static !important; }
+body.brew .tws-article-filter--sidemenu .filter-select-options-container { max-height: 260px; }
+body.brew .tws-article-filter--sidemenu-footer { position: sticky; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)) !important; background: #fff !important; border-top: 1px solid var(--p-line) !important; }
+body.brew .tws-article-filter--sidemenu-footer .btn-primary {
+  width: 100% !important; height: 50px; background: var(--p-ink) !important; color: #fff !important; border: 0 !important;
+  border-radius: 10px !important; font: 700 15px/1 inherit !important; text-transform: none !important;
+}
