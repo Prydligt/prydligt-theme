@@ -1,5 +1,9 @@
 # Ändringslogg
 
+## 2026-12-31
+- Rubrik efter valt filter på dam- och herrklockor (JS, del 21), t.ex. "Guldfärgade klockor för dam". Används som
+  landningssidor för sökannonser. Bara prydligt.se.
+
 ## 2026-12-28
 - Ny sektion 47: produktfilter på kategorisidor (piller, utfällbar ruta, färgprickar, prisreglage, aktiva filter som chips, mobilpanel).
 

@@ -2315,3 +2315,68 @@ window.prydligtImg = function (u, w, q) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+
+/* =====================================================================
+   21. RUBRIK EFTER VALT FILTER (landningssidor för sökannonser)
+   "Damklockor" + filtret Guld + Klocka  ->  "Guldfärgade klockor för dam".
+   Bara svenska butiken. Känner sidan inte igen filtret behålls Abicarts
+   egen rubrik, och tas filtret bort kommer den tillbaka.
+   ===================================================================== */
+(function () {
+  'use strict';
+  if (!/(^|\.)prydligt\.se$/.test(location.hostname)) return;
+  var kon = /^\/damklockor\/?$/.test(location.pathname) ? 'dam' : /^\/herrklockor\/?$/.test(location.pathname) ? 'herr' : '';
+  if (!kon) return;
+
+  var FARG = { Guld: 'Guldfärgade klockor', Silver: 'Silverfärgade klockor', 'Roséguld': 'Roséguldfärgade klockor', Svart: 'Svarta klockor', 'Blå': 'Blå klockor', 'Grön': 'Gröna klockor', Vit: 'Vita klockor', Rosa: 'Rosa klockor' };
+  var USP = '99 dagars öppet köp · Fri frakt över 600 kr · Leverans 1–2 dagar';
+
+  function filter() {
+    try {
+      var m = location.search.replace(/%3A/gi, ':').replace(/%3D/gi, '=').replace(/%2B/gi, '+').replace(/%2F/gi, '/').match(/filter:([A-Za-z0-9+\/=]+)/);
+      if (!m) return null;
+      var o = {};
+      JSON.parse(decodeURIComponent(atob(m[1]))).filter.forEach(function (f) {
+        (o[f.filterName] = o[f.filterName] || []).push(f.value);
+      });
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function rubrik(o) {
+    if (!o) return '';
+    var namn = Object.keys(o), typ = o.Produkttyp || [];
+    if (typ.length !== 1 || typ[0] !== 'Klocka') return '';
+    if (namn.some(function (n) { return o[n].length !== 1; })) return '';
+    if (namn.length === 1) return kon === 'dam' ? 'Damklockor' : 'Herrklockor';
+    if (namn.length !== 2) return '';
+    if (o['Färg'] && FARG[o['Färg'][0]]) return FARG[o['Färg'][0]] + ' för ' + kon;
+    if (o.Armbandsmaterial && o.Armbandsmaterial[0] === 'Läder') return 'Klockor med läderarmband för ' + kon;
+    return '';
+  }
+
+  var orig = null, sist = null;
+  function uppdatera() {
+    var h = document.querySelector('.tws-articlegroup-list--top-heading h1, .tws-articlegroup-list--top-heading .tws-util-heading--heading');
+    if (!h) return;
+    if (orig === null) orig = h.textContent;
+    if (location.search === sist && document.contains(h) && h.getAttribute('data-p-filter') === '1') return;
+    sist = location.search;
+    var t = rubrik(filter()), rad = document.querySelector('.p-filter-usp');
+    h.setAttribute('data-p-filter', '1');
+    h.textContent = t || orig;
+    if (t && !rad) {
+      rad = document.createElement('p');
+      rad.className = 'p-filter-usp';
+      rad.style.cssText = 'margin:4px 0 12px;font-size:15px;line-height:1.5;color:#444';
+      rad.textContent = USP;
+      h.parentNode.insertBefore(rad, h.nextSibling);
+    } else if (!t && rad) {
+      rad.parentNode.removeChild(rad);
+    }
+  }
+  uppdatera();
+  document.addEventListener('DOMContentLoaded', uppdatera);
+  if (window.prydligtEvery) window.prydligtEvery(uppdatera, 700); else setInterval(uppdatera, 700);
+})();
