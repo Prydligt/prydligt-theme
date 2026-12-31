@@ -2369,7 +2369,7 @@ window.prydligtImg = function (u, w, q) {
     if (t && !rad) {
       rad = document.createElement('p');
       rad.className = 'p-filter-usp';
-      rad.style.cssText = 'margin:4px 0 12px;font-size:15px;line-height:1.5;color:#444';
+      rad.style.cssText = 'text-align:left;margin:4px 0 12px;font-size:15px;line-height:1.5;color:#444';
       rad.textContent = USP;
       h.parentNode.insertBefore(rad, h.nextSibling);
     } else if (!t && rad) {
